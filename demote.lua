@@ -1,3 +1,53 @@
+--// ===== ANTI LAG START =====
+local Lighting = game:GetService("Lighting")
+local Terrain = workspace:FindFirstChildOfClass("Terrain")
+
+pcall(function()
+    settings().Rendering.QualityLevel = Enum.QualityLevel.Level01
+end)
+
+-- Xóa hiệu ứng Lighting
+for _, v in pairs(Lighting:GetChildren()) do
+	if v:IsA("PostEffect") or 
+	   v:IsA("BloomEffect") or 
+	   v:IsA("SunRaysEffect") or 
+	   v:IsA("ColorCorrectionEffect") or 
+	   v:IsA("DepthOfFieldEffect") then
+		v:Destroy()
+	end
+end
+
+Lighting.GlobalShadows = false
+Lighting.FogEnd = 1000000
+
+-- Tối ưu terrain
+if Terrain then
+	Terrain.WaterWaveSize = 0
+	Terrain.WaterWaveSpeed = 0
+	Terrain.WaterReflectance = 0
+	Terrain.WaterTransparency = 1
+end
+
+-- Giảm nặng Part
+for _, obj in pairs(workspace:GetDescendants()) do
+	if obj:IsA("BasePart") then
+		obj.Material = Enum.Material.Plastic
+		obj.Reflectance = 0
+	end
+end
+
+-- Tắt particle
+for _, v in pairs(workspace:GetDescendants()) do
+	if v:IsA("ParticleEmitter") or v:IsA("Trail") then
+		v.Enabled = false
+	end
+end
+
+print("Anti Lag Loaded!")
+--// ===== ANTI LAG END =====
+
+
+
 -- KEY SYSTEM
 local KeyLink = "https://raw.githubusercontent.com/BeeZRbl/key.txt/refs/heads/main/key.txt"
 
@@ -81,7 +131,6 @@ confirmBtn.MouseButton1Click:Connect(function()
         task.wait(1)
         keyGui:Destroy()
 
-        -- LOAD MAIN SCRIPT
         loadstring(game:HttpGet("https://raw.githubusercontent.com/BeeZRbl/beezbangdoncay/refs/heads/main/BangDonCay.lua"))()
     else
         statusLabel.Text = "❌ Key không hợp lệ!"
